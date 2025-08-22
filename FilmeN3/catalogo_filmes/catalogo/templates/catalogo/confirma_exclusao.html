@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Excluir Filme</title>
+    <link rel="stylesheet" href="{% static 'catalogo/estilos.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Confirmar Exclusão</h1>
+        <nav>
+            <a href="{% url 'lista_filmes' %}">Início</a>
+            <a href="{% url 'detalhe_filme' filme.pk %}">Cancelar</a>
+        </nav>
+        <hr>
+    </header>
+
+    <main>
+        <p>Tem certeza que deseja excluir "<strong>{{ filme.titulo }}</strong>"?</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit">Sim, excluir</button>
+        </form>
+    </main>
+
+    <footer>
+        <hr>
+        <p>&copy; 2025 Catálogo de Filmes</p>
+    </footer>
+</body>
+</html>

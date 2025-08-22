@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>{% if form.instance.pk %}Editar Filme{% else %}Novo Filme{% endif %}</title>
+    <link rel="stylesheet" href="{% static 'catalogo/estilos.css' %}">
+</head>
+<body>
+    <header>
+        <h1>{% if form.instance.pk %}Editar Filme{% else %}Novo Filme{% endif %}</h1>
+        <nav>
+            <a href="{% url 'lista_filmes' %}">Início</a>
+        </nav>
+        <hr>
+    </header>
+
+    <main>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Salvar</button>
+            <a href="{% url 'lista_filmes' %}">Cancelar</a>
+        </form>
+    </main>
+
+    <footer>
+        <hr>
+        <p>&copy; 2025 Catálogo de Filmes</p>
+    </footer>
+</body>
+</html>

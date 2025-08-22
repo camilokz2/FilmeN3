@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ filme.titulo }} - Detalhes</title>
+    <link rel="stylesheet" href="{% static 'catalogo/estilos.css' %}">
+</head>
+<body>
+    <header>
+        <h1>{{ filme.titulo }}</h1>
+        <nav>
+            <a href="{% url 'lista_filmes' %}">Início</a>
+            <a href="{% url 'editar_filme' filme.pk %}">Editar</a>
+            <a href="{% url 'excluir_filme' filme.pk %}">Excluir</a>
+        </nav>
+        <hr>
+    </header>
+
+    <main>
+        <p><strong>Diretor:</strong> {{ filme.diretor }}</p>
+        <p><strong>Ano de Lançamento:</strong> {{ filme.ano_lancamento }}</p>
+        <p><strong>Resumo:</strong></p>
+        <p>{{ filme.resumo }}</p>
+    </main>
+
+    <footer>
+        <hr>
+        <p>&copy; 2025 Catálogo de Filmes</p>
+    </footer>
+</body>
+</html>
